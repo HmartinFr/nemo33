@@ -38,7 +38,7 @@ svg{display:block;width:100%;height:auto}
 .list{display:flex;flex-direction:column;gap:18px;min-width:0}
 .group h2{font-family:var(--font-display);font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 8px;font-weight:500}
 .cards{display:flex;flex-direction:column;gap:8px}
-.card{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 12px;cursor:pointer;text-align:left;color:inherit;font:inherit;width:100%}
+.card{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:10px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 12px;cursor:pointer;text-align:left;color:inherit;font:inherit;width:100%}
 .card:focus-visible,.card.on{outline:2px solid var(--accent,var(--deep));outline-offset:1px}
 .badge{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:600;font-size:.8rem;font-family:var(--font-display)}
 .badge.h{border-radius:6px}
@@ -63,6 +63,9 @@ footer{color:var(--muted);font-size:.78rem;margin-top:22px;max-width:80ch}
 .lbl.area{font-family:var(--font-display);font-size:13px;letter-spacing:.14em;fill:var(--muted);opacity:.55;stroke:none;text-transform:uppercase}
 .mk{cursor:pointer}
 .mk.dim{opacity:.25}
+.thumb{display:block;width:104px;height:78px;border-radius:8px;overflow:hidden;background:var(--line);align-self:start}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+@media (max-width:520px){.thumb{width:72px;height:56px}}
 @media (prefers-reduced-motion:no-preference){.mk,.card{transition:opacity .15s}}
 </style>
 
@@ -106,42 +109,42 @@ const PLACES = [
   {id:"H3",kind:"hotel",name:"DC Hotel",lat:50.81047,lon:4.30274,lx:-12,ly:5,anchor:"end",group:"Seul",
    sub:"Drogenbos",price:"79 € seul",priceNote:"chambre seul, 87 € annulable",midi:"20 min",nemo:"31 min",
    tags:[["10+ chambres dispo",1],["Petit-déj en plus : 15 €",0],["Annulation gratuite à 87 €, avant le 2027-02-17",1],["Bagagerie non indiquée",0]],
-   note:"Note 6,8, reco Nemo. Bus 78 depuis Midi, tram 82 vers Nemo.",url:"https://www.booking.com/hotel/be/dc-hotel-brussels-south.fr.html"},
+   note:"Note 6,8, reco Nemo. Bus 78 depuis Midi, tram 82 vers Nemo.",url:"https://www.booking.com/hotel/be/dc-hotel-brussels-south.fr.html",img:"https://cf.bstatic.com/xdata/images/hotel/max500/211060765.jpg?k=d1178062b69e58d4d4a33ba14c9414fa55bb3666613c38354225dec0d2b1ba96"},
   {id:"H4",kind:"hotel",name:"ibis Budget",lat:50.79333,lon:4.29997,lx:-12,ly:-6,anchor:"end",group:"Seul",
    sub:"Ruisbroek",price:"67 € seul",priceNote:"chambre seul, 74 € annulable (pas de 2 lits simples)",midi:"19 min",nemo:"23 min",
    tags:[["7 chambres dispo (1 pers. chacune)",1],["Petit-déj en plus : 10 €",0],["Annulation gratuite à 74 €, avant le 2027-02-20",1],["Bagagerie non indiquée",0]],
-   note:"Note 7,1, reco Nemo. Pour ceux qui veulent une chambre seuls près de la fosse.",url:"https://www.booking.com/hotel/be/ibis-budget-brussels-south-ruisbroek.fr.html"},
+   note:"Note 7,1, reco Nemo. Pour ceux qui veulent une chambre seuls près de la fosse.",url:"https://www.booking.com/hotel/be/ibis-budget-brussels-south-ruisbroek.fr.html",img:"https://cf.bstatic.com/xdata/images/hotel/max500/750470589.jpg?k=eeecfc8f90c9888498c7bf02a0e6cbfe41a7a5027b102efc1cb6e3755a8bf73c"},
   {id:"H1",kind:"hotel",name:"Hilton Garden Inn",lat:50.832305,lon:4.350227,lx:14,ly:5,group:"Hôtels",
    sub:"Saint-Gilles, rue Berckmans",price:"52 €",priceNote:"à 2 lits simples (104 € la chambre, 119 € annulable), seul au même prix",midi:"~10 min",nemo:"29 min",
    tags:[["18 chambres 2 lits simples dispo",1],["Petit-déj en plus : 24 € (ou 141 € la chambre avec)",0],["Annulation gratuite à 119 €, avant le 2027-02-16",1],["Bagagerie",1]],
-   note:"Note 8,4. Tram 4 vers Nemo.",url:"https://www.booking.com/hotel/be/cascade.fr.html"},
+   note:"Note 8,4. Tram 4 vers Nemo.",url:"https://www.booking.com/hotel/be/cascade.fr.html",img:"https://cf.bstatic.com/xdata/images/hotel/max500/474387209.jpg?k=2a3272654e0809efde3312722fbbc0c349490438cb05ed5a43904cb8fb643f38"},
   {id:"H2",kind:"hotel",name:"Catalonia",lat:50.82090,lon:4.35315,lx:12,ly:5,group:"Hôtels",
    sub:"Saint-Gilles",price:"63 €",priceNote:"à 2 lits simples (126 € la chambre), seul au même prix",midi:"19 min",nemo:"27 min",
    tags:[["10+ chambres 2 lits simples dispo, et 4 triples à 3 lits simples (158 €, 53 €/pers.)",1],["Petit-déj en plus : 22 € (ou 170 € la chambre avec)",0],["Annulation gratuite, avant le 2027-02-19",1],["Bagagerie",1]],
-   note:"Note 7,9, reco des apnéistes. Le plus confortable.",url:"https://www.booking.com/hotel/be/cataloniaforum.fr.html"},
+   note:"Note 7,9, reco des apnéistes. Le plus confortable.",url:"https://www.booking.com/hotel/be/cataloniaforum.fr.html",img:"https://cf.bstatic.com/xdata/images/hotel/max500/611717605.jpg?k=bf9db65444c791985172b898c2e1f59cbb750dcac7b84dce2c1f679a0883bd1d"},
   {id:"A1",kind:"airbnb",name:"Maison Saint-Gilles",lat:50.82879,lon:4.34115,lx:-15,ly:5,anchor:"end",group:"Airbnb",
    sub:"10 pers., 4 ch., 6 lits",price:"48 €",priceNote:"à 10 pers. Si 1 par lit : 80 € à 6 pers. Total 480 €",midi:"9 min",nemo:"24 min",
    tags:[["Départ le dimanche avant 11h",0]],
-   note:"Note 4,76. 4 salles de bain, annulation gratuite jusqu'au 2027-02-15.",url:"https://www.airbnb.fr/rooms/1370047417832991577"},
+   note:"Note 4,76. 4 salles de bain, annulation gratuite jusqu'au 2027-02-15.",url:"https://www.airbnb.fr/rooms/1370047417832991577",img:"https://a0.muscache.com/im/pictures/miso/Hosting-1370047417832991577/original/4b4ef154-e371-4fde-99e6-574e81bc565f.jpeg?im_w=320"},
   {id:"A2",kind:"airbnb",name:"Ortensia",lat:50.83430,lon:4.35500,lx:12,ly:5,group:"Airbnb",
    sub:"8 pers., 3 ch. + canapé-lit",price:"40 €",priceNote:"à 8 pers. Si 1 par lit : 64 € à 5 pers. Total 322 €",midi:"10-15 min",nemo:"25 min",
    tags:[["Départ le dimanche avant 12h",0]],
-   note:"Note 4,59 sur 229 avis. Quartier avenue Louise.",url:"https://www.airbnb.fr/rooms/825945647733442305"},
+   note:"Note 4,59 sur 229 avis. Quartier avenue Louise.",url:"https://www.airbnb.fr/rooms/825945647733442305",img:"https://a0.muscache.com/im/pictures/hosting/Hosting-U3RheVN1cHBseUxpc3Rpbmc6ODI1OTQ1NjQ3NzMzNDQyMzA1/original/af32cea5-f010-4459-b057-b07db780ee35.jpeg?im_w=320"},
   {id:"A4",kind:"airbnb",name:"Duplex Midi",lat:50.83640,lon:4.33070,lx:-14,ly:5,anchor:"end",group:"Airbnb",
    sub:"8 pers., 3 ch., 6 lits",price:"58 €",priceNote:"à 8 pers. Si 1 par lit : 77 € à 6 pers. Total 462 €",midi:"à pied",nemo:"25 min",
    tags:[["Départ le dimanche avant 11h",0]],
-   note:"Note 4,39. À 10 pas de la gare, annulation gratuite avant le 2027-02-06.",url:"https://www.airbnb.fr/rooms/1207815566408831182"},
+   note:"Note 4,39. À 10 pas de la gare, annulation gratuite avant le 2027-02-06.",url:"https://www.airbnb.fr/rooms/1207815566408831182",img:"https://a0.muscache.com/im/pictures/hosting/Hosting-1207815566408831182/original/604d770a-3feb-4837-abcf-18e0d686e464.jpeg?im_w=320"},
   {id:"A6",kind:"airbnb",name:"Duplex Anderlecht",lat:50.82165,lon:4.29550,lx:14,ly:5,group:"Airbnb",
    sub:"7 pers., 3 ch. + canapé-lit",price:"46 €",priceNote:"à 7 pers. Si 1 par lit : 81 € à 4 pers. Total 324 €",midi:"21-26 min",nemo:"22 min",
    tags:[["Départ le dimanche avant 12h",0]],
-   note:"Note 4,76 sur 131 avis. Hors des trams 4 et 82 : train depuis la gare d'Anderlecht (Het Rad) ou bus 75.",url:"https://www.airbnb.fr/rooms/904687269426485512"},
+   note:"Note 4,76 sur 131 avis. Hors des trams 4 et 82 : train depuis la gare d'Anderlecht (Het Rad) ou bus 75.",url:"https://www.airbnb.fr/rooms/904687269426485512",img:"https://a0.muscache.com/im/pictures/miso/Hosting-904687269426485512/original/99c32487-b527-467b-85af-cb8ecce1bc4b.jpeg?im_w=320"},
   {id:"A3",kind:"airbnb",name:"Maison de maître",lat:50.78940,lon:4.29850,lx:-12,ly:16,anchor:"end",group:"Airbnb",
    sub:"8 pers., 5 ch.",price:"50 €",priceNote:"à 8 pers. Si 1 par lit : 66 € à 6 pers. Total 398 €",midi:"~20 min (train S2)",nemo:"~25 min",
    tags:[["Départ le dimanche avant 11h",0]],
-   note:"Note 4,57. À Ruisbroek, à côté de l'ibis Budget.",url:"https://www.airbnb.fr/rooms/1362904102334635053"},
+   note:"Note 4,57. À Ruisbroek, à côté de l'ibis Budget.",url:"https://www.airbnb.fr/rooms/1362904102334635053",img:"https://a0.muscache.com/im/pictures/hosting/Hosting-1362904102334635053/original/a00156a3-f708-4fd4-826b-8c0e647255c6.jpeg?im_w=320"},
   {id:"X1",kind:"out",name:"Best Western",lat:50.77581,lon:4.30076,lx:12,ly:5,group:"Écartés",
    sub:"Ruisbroek, au bord de l'E19",price:"33 €",priceNote:"à 2 lits simples",midi:"51 min",nemo:"48 min",
-   note:"Pas cher mais injoignable sans voiture.",url:"https://www.booking.com/hotel/be/best-western-brussels-south.fr.html"},
+   note:"Pas cher mais injoignable sans voiture.",url:"https://www.booking.com/hotel/be/best-western-brussels-south.fr.html",img:"https://cf.bstatic.com/xdata/images/hotel/max500/153682022.jpg?k=e7d494157f57d8b0996d22dda9652e9c0819507bac105e69aa7d57dd8e90b66d"},
 ];
 const STOPS = {"4":["Gare du Midi","Albert","Berkendael","Vanderkindere","Carrefour Stalle","Stalle (P)"],
                "82":["Wiels","Zaman-Forest National","Max Waller","Drogenbos"]};
@@ -217,7 +220,7 @@ groups.forEach(gname=>{
     b.innerHTML=`<span class="badge ${p.kind==='airbnb'||p.kind==='bar'?'':'h'}" style="background:${css(colors[p.kind])}">${p.id}</span>
       <span style="min-width:0"><span class="name">${p.name}<small>${p.sub}</small></span>
       <span class="facts"><div><b>${p.kind==='bar'?p.when:(p.price2||p.price)}</b><i>${p.kind==='bar'?'ferme':p.priceNote}</i></div><div><b>${p.midi}</b><i>depuis Midi</i></div><div><b>${p.nemo}</b><i>jusqu'à Nemo 33</i></div></span>${p.tags?`<span class="tags">${p.tags.map(([t,ok])=>`<span class="${ok?'ok':''}">${t}</span>`).join('')}</span>`:''}
-      <span class="note">${p.note}${p.url?` <a href="${p.url}" target="_blank" rel="noopener">Voir l'annonce</a>`:''}</span></span>`;
+      <span class="note">${p.note}${p.url?` <a href="${p.url}" target="_blank" rel="noopener">Voir l'annonce</a>`:''}</span></span>${p.img?`<a class="thumb" href="${p.url}" target="_blank" rel="noopener"><img src="${p.img}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.remove()"></a>`:''}`;
     b.addEventListener('click',e=>{if(e.target.tagName!=='A')select(p.id)});
     box.appendChild(b);cards[p.id]=b;
   });
