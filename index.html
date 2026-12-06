@@ -60,6 +60,7 @@ footer{color:var(--muted);font-size:.78rem;margin-top:22px;max-width:80ch}
 .lbl.stop{font-size:11px;fill:var(--muted)}
 .lbl.bar{font-size:11.5px;font-style:italic;fill:var(--bar);opacity:.85}
 .lbl.station{font-family:var(--font-display);font-size:15px}
+.lbl.nemo{font-family:var(--font-display);font-size:19px;fill:#0fa3d6}
 .lbl.area{font-family:var(--font-display);font-size:13px;letter-spacing:.14em;fill:var(--muted);opacity:.55;stroke:none;text-transform:uppercase}
 .mk{cursor:pointer}
 .mk.dim{opacity:.25}
@@ -104,8 +105,8 @@ const PLACES = [
   {id:"S4",kind:"bar",name:"Flagey",lat:50.82750,lon:4.37220,lx:24,ly:4,group:"Sortir",
    sub:"cosmopolite, festif, étangs d'Ixelles",when:"tard",midi:"~20 min",nemo:"~35 min",
    note:"Sympa mais hors du trajet des trams 4 et 82."},
-  {id:"nemo",kind:"nemo",name:"Nemo 33",lat:50.79611,lon:4.31710,lx:-20,ly:-10,anchor:"end"},
-  {id:"midi",kind:"station",name:"Bruxelles-Midi",lat:50.83644,lon:4.33701,lx:16,ly:-15},
+  {id:"nemo",kind:"nemo",name:"Nemo 33",lat:50.79611,lon:4.31710,lx:-36,ly:-16,anchor:"end"},
+  {id:"midi",kind:"station",name:"Bruxelles-Midi",lat:50.83644,lon:4.33701,lx:27,ly:-17},
   {id:"H3",kind:"hotel",name:"DC Hotel",lat:50.81047,lon:4.30274,lx:-12,ly:5,anchor:"end",group:"Seul",
    sub:"Drogenbos",price:"79 € seul",priceNote:"chambre seul, 87 € annulable",midi:"20 min",nemo:"31 min",
    tags:[["10+ chambres dispo",1],["Petit-déj en plus : 15 €",0],["Annulation gratuite à 87 €, avant le 2027-02-17",1],["Bagagerie non indiquée",0]],
@@ -194,15 +195,37 @@ const marks={};
 PLACES.forEach(p=>{
   const g=el('g',{class:'mk','data-id':p.id,tabindex:p.group?0:-1});
   const x=X(p.lon),y=Y(p.lat),c=css(colors[p.kind]);
-  if(p.kind==='nemo'){el('circle',{cx:x,cy:y,r:15,fill:c,opacity:.18},g);el('circle',{cx:x,cy:y,r:9,fill:c,stroke:css('--panel'),'stroke-width':2.5},g);
-    const w=el('path',{d:`M${x-5} ${y+1} q2.5 -3 5 0 t5 0`,fill:'none',stroke:'#fff','stroke-width':1.6},g);}
-  else if(p.kind==='station'){el('circle',{cx:x,cy:y,r:22,fill:c,opacity:.16},g);el('rect',{x:x-13,y:y-13,width:26,height:26,rx:6,fill:c,stroke:css('--panel'),'stroke-width':2.5},g);
-    const t=el('text',{x:x,y:y+5.5,'text-anchor':'middle','font-size':15,'font-weight':700,fill:css('--panel'),'font-family':'Space Grotesk, sans-serif'},g);t.textContent='M';}
+  if(p.kind==='nemo'){
+    // la fosse : un apnéiste qui plonge tête la première, monopalme en haut, bulles qui remontent
+    el('circle',{cx:x,cy:y,r:34,fill:'#0fa3d6',opacity:.14},g);
+    el('rect',{x:x-21,y:y-21,width:42,height:42,rx:11,fill:'#0fa3d6',stroke:'#fff','stroke-width':3},g);
+    const d=el('g',{transform:`translate(${x},${y})`},g);
+    el('path',{d:'M-18 -12 q4.5 -3 9 0 t9 0 t9 0 t9 0',fill:'none',stroke:'#fff','stroke-width':1.6,opacity:.75,'stroke-linecap':'round'},d);
+    const b=el('g',{transform:'translate(-2,4) rotate(28) scale(.9)'},d);
+    el('path',{d:'M-5.5 -14 L5.5 -14 L1.6 -6 L-1.6 -6 Z',fill:'#fff',stroke:'#fff','stroke-width':1,'stroke-linejoin':'round'},b);
+    el('line',{x1:0,y1:-7,x2:0,y2:4,stroke:'#fff','stroke-width':5,'stroke-linecap':'round'},b);
+    el('circle',{cx:0,cy:9,r:3.6,fill:'#fff'},b);
+    el('path',{d:'M-2 2 L-7 13 M2 2 L7 13',stroke:'#fff','stroke-width':2,'stroke-linecap':'round',fill:'none'},b);
+    [[10,7,1.7],[12.5,1,1.2],[11,-4,.9]].forEach(([bx,by,br])=>el('circle',{cx:bx,cy:by,r:br,fill:'none',stroke:'#fff','stroke-width':1.1},d));
+  }
+  else if(p.kind==='station'){
+    // TGV qui arrive à toute vitesse
+    el('circle',{cx:x,cy:y,r:24,fill:c,opacity:.14},g);
+    const t=el('g',{transform:`translate(${x},${y}) scale(1.3)`},g);
+    el('rect',{x:-19,y:-12,width:38,height:24,rx:8,fill:css('--panel'),stroke:css('--fg'),'stroke-width':1.5},t);
+    [[-17,-4,-13],[-18,0,-14],[-17,4,-13]].forEach(([x1,yy,x2])=>el('line',{x1,y1:yy,x2,y2:yy,stroke:css('--muted'),'stroke-width':1.2,'stroke-linecap':'round'},t));
+    el('path',{d:'M-11 4 L-11 -4 Q-11 -6 -9 -6 L4 -6 Q11 -6 15 3 L15 4 Z',fill:'#fff',stroke:css('--fg'),'stroke-width':1.3,'stroke-linejoin':'round'},t);
+    el('path',{d:'M-11 2 L15 2',stroke:'#d6338a','stroke-width':1.6},t);
+    [-8,-3.5].forEach(wx=>el('rect',{x:wx,y:-4,width:3.2,height:2.6,rx:.6,fill:css('--fg')},t));
+    el('path',{d:'M3.5 -4 L8 -4 L10.5 -1 L3.5 -1 Z',fill:css('--fg')},t);
+    [-7,9].forEach(wx=>el('circle',{cx:wx,cy:6,r:1.6,fill:css('--fg')},t));
+    el('line',{x1:-14,y1:8.5,x2:17,y2:8.5,stroke:css('--muted'),'stroke-width':1},t);
+  }
   else if(p.kind==='bar'){el('circle',{cx:x,cy:y,r:20,fill:c,opacity:.06},g);el('circle',{cx:x,cy:y,r:20,fill:'none',stroke:c,'stroke-width':1,'stroke-dasharray':'3 3',opacity:.55},g);}
   else if(p.kind==='airbnb'){el('circle',{cx:x,cy:y,r:11,fill:c,stroke:css('--panel'),'stroke-width':2.5},g);}
   else{el('rect',{x:x-10.5,y:y-10.5,width:21,height:21,rx:5,fill:c,stroke:css('--panel'),'stroke-width':2.5},g);}
   if(p.group&&p.kind!=='bar'){const t=el('text',{x:x,y:y+4,'text-anchor':'middle','font-size':10.5,'font-weight':700,fill:'#fff','font-family':'Space Grotesk, sans-serif'},g);t.textContent=p.id;}
-  const lb=el('text',{x:x+p.lx,y:y+p.ly,class:'lbl'+(p.kind==='bar'?' bar':p.kind==='station'?' station':''),'text-anchor':p.anchor||'start','font-weight':p.group?500:700},g);
+  const lb=el('text',{x:x+p.lx,y:y+p.ly,class:'lbl'+(p.kind==='bar'?' bar':p.kind==='station'?' station':p.kind==='nemo'?' nemo':''),'text-anchor':p.anchor||'start','font-weight':p.group?500:700},g);
   lb.textContent=p.name+(p.price?` · ${p.price}`:'');
   marks[p.id]=g;
 });
