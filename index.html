@@ -120,23 +120,23 @@ const PLACES = [
    tags:[["10+ chambres 2 lits simples dispo, et 4 triples à 3 lits simples (158 €, 53 €/pers.)",1],["Petit-déj en plus : 22 € (ou 170 € la chambre avec)",0],["Annulation gratuite, avant le 2027-02-19",1],["Bagagerie",1]],
    note:"Note 7,9, reco des apnéistes. Le plus confortable.",url:"https://www.booking.com/hotel/be/cataloniaforum.fr.html"},
   {id:"A1",kind:"airbnb",name:"Maison Saint-Gilles",lat:50.82879,lon:4.34115,lx:-15,ly:5,anchor:"end",group:"Airbnb",
-   sub:"10 pers., 4 ch., 6 lits",price:"48 €",price2:"48 € / 80 €",priceNote:"2 par lit double (10 pers.) / 1 par lit (6 pers.). Total 480 €",midi:"9 min",nemo:"24 min",
+   sub:"10 pers., 4 ch., 6 lits",price:"48 €",priceNote:"à 10 pers. Si 1 par lit : 80 € à 6 pers. Total 480 €",midi:"9 min",nemo:"24 min",
    tags:[["Départ le dimanche avant 11h",0]],
    note:"Note 4,76. 4 salles de bain, annulation gratuite jusqu'au 2027-02-15.",url:"https://www.airbnb.fr/rooms/1370047417832991577"},
   {id:"A2",kind:"airbnb",name:"Ortensia",lat:50.83430,lon:4.35500,lx:12,ly:5,group:"Airbnb",
-   sub:"8 pers., 3 ch. + canapé-lit",price:"40 €",price2:"40 € / 64 €",priceNote:"2 par lit double (8 pers.) / 1 par lit (5 pers.). Total 322 €",midi:"10-15 min",nemo:"25 min",
+   sub:"8 pers., 3 ch. + canapé-lit",price:"40 €",priceNote:"à 8 pers. Si 1 par lit : 64 € à 5 pers. Total 322 €",midi:"10-15 min",nemo:"25 min",
    tags:[["Départ le dimanche avant 12h",0]],
    note:"Note 4,59 sur 229 avis. Quartier avenue Louise.",url:"https://www.airbnb.fr/rooms/825945647733442305"},
   {id:"A4",kind:"airbnb",name:"Duplex Midi",lat:50.83640,lon:4.33070,lx:-14,ly:5,anchor:"end",group:"Airbnb",
-   sub:"8 pers., 3 ch., 6 lits",price:"58 €",price2:"58 € / 77 €",priceNote:"2 par lit double (8 pers.) / 1 par lit (6 pers.). Total 462 €",midi:"à pied",nemo:"25 min",
+   sub:"8 pers., 3 ch., 6 lits",price:"58 €",priceNote:"à 8 pers. Si 1 par lit : 77 € à 6 pers. Total 462 €",midi:"à pied",nemo:"25 min",
    tags:[["Départ le dimanche avant 11h",0]],
    note:"Note 4,39. À 10 pas de la gare, annulation gratuite avant le 2027-02-06.",url:"https://www.airbnb.fr/rooms/1207815566408831182"},
   {id:"A6",kind:"airbnb",name:"Duplex Anderlecht",lat:50.82165,lon:4.29550,lx:14,ly:5,group:"Airbnb",
-   sub:"7 pers., 3 ch. + canapé-lit",price:"46 €",price2:"46 € / 81 €",priceNote:"2 par lit double (7 pers.) / 1 par lit (4 pers.). Total 324 €",midi:"21-26 min",nemo:"22 min",
+   sub:"7 pers., 3 ch. + canapé-lit",price:"46 €",priceNote:"à 7 pers. Si 1 par lit : 81 € à 4 pers. Total 324 €",midi:"21-26 min",nemo:"22 min",
    tags:[["Départ le dimanche avant 12h",0]],
    note:"Note 4,76 sur 131 avis. Hors des trams 4 et 82 : train depuis la gare d'Anderlecht (Het Rad) ou bus 75.",url:"https://www.airbnb.fr/rooms/904687269426485512"},
   {id:"A3",kind:"airbnb",name:"Maison de maître",lat:50.78940,lon:4.29850,lx:-12,ly:16,anchor:"end",group:"Airbnb",
-   sub:"8 pers., 5 ch.",price:"50 €",price2:"50 € / 66 €",priceNote:"2 par lit double (8 pers.) / 1 par lit (6 pers.). Total 398 €",midi:"~20 min (train S2)",nemo:"~25 min",
+   sub:"8 pers., 5 ch.",price:"50 €",priceNote:"à 8 pers. Si 1 par lit : 66 € à 6 pers. Total 398 €",midi:"~20 min (train S2)",nemo:"~25 min",
    tags:[["Départ le dimanche avant 11h",0]],
    note:"Note 4,57. À Ruisbroek, à côté de l'ibis Budget.",url:"https://www.airbnb.fr/rooms/1362904102334635053"},
   {id:"X1",kind:"out",name:"Best Western",lat:50.77581,lon:4.30076,lx:12,ly:5,group:"Écartés",
@@ -209,7 +209,7 @@ const groups=["Hôtels","Seul","Airbnb","Écartés","Sortir"];
 const cards={};
 groups.forEach(gname=>{
   const sec=document.createElement('section');sec.className='group';
-  sec.innerHTML=`<h2>${gname==='Sortir'?'Pour boire un verre ou dîner':gname==='Hôtels'?'Hôtels, prix par personne en chambre partagée à 2 (lits simples)':gname==='Seul'?'Chambre seul, pour ceux qui veulent leur propre chambre':gname==='Airbnb'?'Airbnb, prix par personne pour 1 nuit':'Écarté'}</h2><div class="cards"></div>`;
+  sec.innerHTML=`<h2>${gname==='Sortir'?'Pour boire un verre ou dîner':gname==='Hôtels'?'Hôtels, prix par personne en chambre partagée à 2 (lits simples)':gname==='Seul'?'Chambre seul, pour ceux qui veulent leur propre chambre':gname==='Airbnb'?'Airbnb, prix par personne pour 1 nuit, à 2 par lit double':'Écarté'}</h2><div class="cards"></div>`;
   const box=sec.querySelector('.cards');
   PLACES.filter(p=>p.group===gname).forEach(p=>{
     const b=document.createElement('button');b.type='button';b.className='card'+(p.kind==='out'?' out':'');b.id='card-'+p.id;
