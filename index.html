@@ -209,7 +209,7 @@ const groups=["Hôtels","Seul","Airbnb","Écartés","Sortir"];
 const cards={};
 groups.forEach(gname=>{
   const sec=document.createElement('section');sec.className='group';
-  sec.innerHTML=`<h2>${gname==='Sortir'?'Pour boire un verre ou dîner':gname==='Hôtels'?'Hôtels, prix par personne':gname==='Seul'?'Chambre seul, pour ceux qui veulent leur propre chambre':gname==='Airbnb'?'Airbnb, prix par personne pour 1 nuit':'Écarté'}</h2><div class="cards"></div>`;
+  sec.innerHTML=`<h2>${gname==='Sortir'?'Pour boire un verre ou dîner':gname==='Hôtels'?'Hôtels, prix par personne en chambre partagée à 2 (lits simples)':gname==='Seul'?'Chambre seul, pour ceux qui veulent leur propre chambre':gname==='Airbnb'?'Airbnb, prix par personne pour 1 nuit':'Écarté'}</h2><div class="cards"></div>`;
   const box=sec.querySelector('.cards');
   PLACES.filter(p=>p.group===gname).forEach(p=>{
     const b=document.createElement('button');b.type='button';b.className='card'+(p.kind==='out'?' out':'');b.id='card-'+p.id;
