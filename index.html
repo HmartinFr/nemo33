@@ -105,7 +105,7 @@ const PLACES = [
   {id:"S4",kind:"bar",name:"Flagey",lat:50.82750,lon:4.37220,lx:24,ly:4,group:"Sortir",
    sub:"cosmopolite, festif, étangs d'Ixelles",when:"tard",midi:"~20 min",nemo:"~35 min",
    note:"Sympa mais hors du trajet des trams 4 et 82."},
-  {id:"nemo",kind:"nemo",name:"Nemo 33",lat:50.79611,lon:4.31710,lx:-36,ly:-16,anchor:"end"},
+  {id:"nemo",kind:"nemo",name:"Nemo 33",lat:50.79611,lon:4.31710,lx:-40,ly:-18,anchor:"end"},
   {id:"midi",kind:"station",name:"Bruxelles-Midi",lat:50.83644,lon:4.33701,lx:27,ly:-17},
   {id:"H3",kind:"hotel",name:"DC Hotel",lat:50.81047,lon:4.30274,lx:-12,ly:5,anchor:"end",group:"Seul",
    sub:"Drogenbos",price:"79 € seul",priceNote:"chambre seul, 87 € annulable",midi:"20 min",nemo:"31 min",
@@ -196,17 +196,22 @@ PLACES.forEach(p=>{
   const g=el('g',{class:'mk','data-id':p.id,tabindex:p.group?0:-1});
   const x=X(p.lon),y=Y(p.lat),c=css(colors[p.kind]);
   if(p.kind==='nemo'){
-    // la fosse : un apnéiste qui plonge tête la première, monopalme en haut, bulles qui remontent
-    el('circle',{cx:x,cy:y,r:34,fill:'#0fa3d6',opacity:.14},g);
-    el('rect',{x:x-21,y:y-21,width:42,height:42,rx:11,fill:'#0fa3d6',stroke:'#fff','stroke-width':3},g);
-    const d=el('g',{transform:`translate(${x},${y})`},g);
-    el('path',{d:'M-18 -12 q4.5 -3 9 0 t9 0 t9 0 t9 0',fill:'none',stroke:'#fff','stroke-width':1.6,opacity:.75,'stroke-linecap':'round'},d);
-    const b=el('g',{transform:'translate(-2,4) rotate(28) scale(.9)'},d);
-    el('path',{d:'M-5.5 -14 L5.5 -14 L1.6 -6 L-1.6 -6 Z',fill:'#fff',stroke:'#fff','stroke-width':1,'stroke-linejoin':'round'},b);
-    el('line',{x1:0,y1:-7,x2:0,y2:4,stroke:'#fff','stroke-width':5,'stroke-linecap':'round'},b);
-    el('circle',{cx:0,cy:9,r:3.6,fill:'#fff'},b);
-    el('path',{d:'M-2 2 L-7 13 M2 2 L7 13',stroke:'#fff','stroke-width':2,'stroke-linecap':'round',fill:'none'},b);
-    [[10,7,1.7],[12.5,1,1.2],[11,-4,.9]].forEach(([bx,by,br])=>el('circle',{cx:bx,cy:by,r:br,fill:'none',stroke:'#fff','stroke-width':1.1},d));
+    // la fosse vue d'en haut : puits octogonal qui s'enfonce, échelle, apnéiste au fond
+    const oct=(r,cx=0,cy=0)=>Array.from({length:8},(_,k)=>{const a=Math.PI/8+k*Math.PI/4;return [cx+r*Math.cos(a),cy+r*Math.sin(a)]});
+    const d=el('g',{transform:`translate(${x},${y}) scale(1.3)`},g);
+    el('circle',{r:34,fill:'#0fa3d6',opacity:.16},d);
+    el('rect',{x:-21,y:-21,width:42,height:42,rx:11,fill:'#bfe9f2',stroke:'#fff','stroke-width':2.5},d);
+    const o=oct(17.5),m=oct(11.5,1,1.2),n=oct(6.5,1.6,2);
+    el('polygon',{points:o.map(q=>q.join(',')).join(' '),fill:'#5cc4dd'},d);
+    o.forEach((q,k)=>el('line',{x1:q[0],y1:q[1],x2:m[k][0],y2:m[k][1],stroke:'#fff',opacity:.55,'stroke-width':.6},d));
+    el('polygon',{points:m.map(q=>q.join(',')).join(' '),fill:'#2a8fb0'},d);
+    el('polygon',{points:n.map(q=>q.join(',')).join(' '),fill:'#0d5670'},d);
+    el('path',{d:'M9 3 L16 -2 M10.5 5 L17.5 0 M10.5 3.1 L11.6 4.6 M12.6 1.6 L13.7 3.1 M14.7 0.1 L15.8 1.6',stroke:'#e9f7fb','stroke-width':.8,fill:'none'},d);
+    const dv=el('g',{transform:'translate(1.2,1.6) rotate(-25)'},d);
+    el('path',{d:'M-0.7 2.2 L-2.8 7.4 L-0.9 6.8 Z M0.7 2.2 L2.8 7.4 L0.9 6.8 Z',fill:'#041a22'},dv);
+    el('line',{x1:0,y1:-1.2,x2:0,y2:2.8,stroke:'#fff','stroke-width':1.7,'stroke-linecap':'round'},dv);
+    el('path',{d:'M-2.4 -2.2 L0 -0.4 L2.4 -2.2',stroke:'#fff','stroke-width':.9,fill:'none','stroke-linecap':'round'},dv);
+    el('circle',{cx:0,cy:-2.5,r:1.25,fill:'#fff'},dv);
   }
   else if(p.kind==='station'){
     // TGV qui arrive à toute vitesse
