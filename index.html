@@ -196,22 +196,23 @@ PLACES.forEach(p=>{
   const g=el('g',{class:'mk','data-id':p.id,tabindex:p.group?0:-1});
   const x=X(p.lon),y=Y(p.lat),c=css(colors[p.kind]);
   if(p.kind==='nemo'){
-    // la fosse vue d'en haut : puits octogonal qui s'enfonce, échelle, apnéiste au fond
-    const oct=(r,cx=0,cy=0)=>Array.from({length:8},(_,k)=>{const a=Math.PI/8+k*Math.PI/4;return [cx+r*Math.cos(a),cy+r*Math.sin(a)]});
+    // la fosse : un apnéiste qui descend tête en bas, palmes en haut, sur fond de carrelage
     const d=el('g',{transform:`translate(${x},${y}) scale(1.3)`},g);
     el('circle',{r:34,fill:'#0fa3d6',opacity:.16},d);
-    el('rect',{x:-21,y:-21,width:42,height:42,rx:11,fill:'#bfe9f2',stroke:'#fff','stroke-width':2.5},d);
-    const o=oct(17.5),m=oct(11.5,1,1.2),n=oct(6.5,1.6,2);
-    el('polygon',{points:o.map(q=>q.join(',')).join(' '),fill:'#5cc4dd'},d);
-    o.forEach((q,k)=>el('line',{x1:q[0],y1:q[1],x2:m[k][0],y2:m[k][1],stroke:'#fff',opacity:.55,'stroke-width':.6},d));
-    el('polygon',{points:m.map(q=>q.join(',')).join(' '),fill:'#2a8fb0'},d);
-    el('polygon',{points:n.map(q=>q.join(',')).join(' '),fill:'#0d5670'},d);
-    el('path',{d:'M9 3 L16 -2 M10.5 5 L17.5 0 M10.5 3.1 L11.6 4.6 M12.6 1.6 L13.7 3.1 M14.7 0.1 L15.8 1.6',stroke:'#e9f7fb','stroke-width':.8,fill:'none'},d);
-    const dv=el('g',{transform:'translate(1.2,1.6) rotate(-25)'},d);
-    el('path',{d:'M-0.7 2.2 L-2.8 7.4 L-0.9 6.8 Z M0.7 2.2 L2.8 7.4 L0.9 6.8 Z',fill:'#041a22'},dv);
-    el('line',{x1:0,y1:-1.2,x2:0,y2:2.8,stroke:'#fff','stroke-width':1.7,'stroke-linecap':'round'},dv);
-    el('path',{d:'M-2.4 -2.2 L0 -0.4 L2.4 -2.2',stroke:'#fff','stroke-width':.9,fill:'none','stroke-linecap':'round'},dv);
-    el('circle',{cx:0,cy:-2.5,r:1.25,fill:'#fff'},dv);
+    const cp=el('clipPath',{id:'nemo-tile'},d);el('rect',{x:-21,y:-21,width:42,height:42,rx:11},cp);
+    const tl=el('g',{'clip-path':'url(#nemo-tile)'},d);
+    el('rect',{x:-21,y:-21,width:42,height:42,fill:'#cdeaf2'},tl);
+    for(let k=-21;k<=21;k+=5){el('line',{x1:k,y1:-21,x2:k,y2:21,stroke:'#9fcfdd','stroke-width':.5},tl);el('line',{x1:-21,y1:k,x2:21,y2:k,stroke:'#9fcfdd','stroke-width':.5},tl);}
+    el('rect',{x:-21,y:-21,width:42,height:42,rx:11,fill:'none',stroke:'#fff','stroke-width':2.5},d);
+    const ink='#14232b', f=el('g',{transform:'translate(0,1) scale(.8)'},d);
+    el('path',{d:'M-0.8 -0.5 L-4 -10.5 M0.8 -0.5 L3.6 -9.5',stroke:ink,'stroke-width':3,'stroke-linecap':'round',fill:'none'},f);
+    el('path',{d:'M-5.4 -10.4 L-12.5 -21.5 L-7.6 -23.6 L-2.8 -11.6 Z',fill:ink,stroke:'#cdeaf2','stroke-width':.7,'stroke-linejoin':'round'},f);
+    el('path',{d:'M2.2 -10.2 L5.6 -23 L10.8 -21.6 L5 -9.2 Z',fill:ink,stroke:'#cdeaf2','stroke-width':.7,'stroke-linejoin':'round'},f);
+    el('line',{x1:0,y1:-1,x2:0.6,y2:10,stroke:ink,'stroke-width':5.4,'stroke-linecap':'round'},f);
+    el('path',{d:'M2.4 9 L3.9 3.5 L3 1',stroke:ink,'stroke-width':1.6,'stroke-linecap':'round','stroke-linejoin':'round',fill:'none'},f);
+    el('circle',{cx:3,cy:0.5,r:1,fill:'#f1d3bd'},f);
+    el('circle',{cx:1,cy:14.2,r:3.3,fill:ink},f);
+    [[-7,10,1.1],[-8.4,5,.8],[-7.4,0.8,.6]].forEach(([bx,by,br])=>el('circle',{cx:bx,cy:by,r:br,fill:'none',stroke:'#5aa7bd','stroke-width':.7},d));
   }
   else if(p.kind==='station'){
     // TGV qui arrive à toute vitesse
