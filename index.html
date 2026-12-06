@@ -1,0 +1,237 @@
+<title>Carte logements Nemo 33</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+/* Layout: carte schématique à l'échelle (gauche) + liste des options (droite), une colonne sur téléphone */
+:root{
+  --bg:#f5f8f9; --panel:#ffffff; --fg:#14232b; --muted:#5b6d76; --line:#d9e3e7;
+  --deep:#0b4f6c;          /* Nemo, eau profonde */
+  --hotel:#3b5bdb; --airbnb:#d9480f; --out:#9aa7ad; --bar:#8a3ffc;
+  --t4:#d6338a; --t82:#2f9fd8; --station:#14232b;
+  --land:#eaf0f2;
+  --font-display:"Space Grotesk",system-ui,sans-serif;
+  --font-body:"Inter",system-ui,-apple-system,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0e171c; --panel:#152229; --fg:#e4edf0; --muted:#93a6ae; --line:#26363e;
+  --deep:#5cc3e8; --hotel:#7b96ff; --airbnb:#ff8a4c; --out:#5f6f76; --bar:#c29bff;
+  --t4:#f06bb0; --t82:#5ab9ea; --station:#e4edf0; --land:#13212a; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0e171c; --panel:#152229; --fg:#e4edf0; --muted:#93a6ae; --line:#26363e;
+  --deep:#5cc3e8; --hotel:#7b96ff; --airbnb:#ff8a4c; --out:#5f6f76; --bar:#c29bff;
+  --t4:#f06bb0; --t82:#5ab9ea; --station:#e4edf0; --land:#13212a; color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:var(--font-body);font-size:15px;line-height:1.5}
+.wrap{max-width:1180px;margin:0 auto;padding-block:24px 40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1{font-family:var(--font-display);font-weight:700;font-size:1.75rem;line-height:1.15;margin:0;text-wrap:balance}
+.sub{color:var(--muted);margin:6px 0 18px;max-width:70ch}
+.grid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:20px;align-items:start}
+@media (max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+.map{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:8px;position:sticky;top:max(12px,env(safe-area-inset-top,0px))}
+@media (max-width:860px){.map{position:static}}
+svg{display:block;width:100%;height:auto}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;padding:8px 8px 4px;font-size:.8rem;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.sw{width:18px;height:4px;border-radius:2px;display:inline-block}
+.dot{width:11px;height:11px;border-radius:50%;display:inline-block}
+.sq{width:11px;height:11px;border-radius:2px;display:inline-block}
+.list{display:flex;flex-direction:column;gap:18px;min-width:0}
+.group h2{font-family:var(--font-display);font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 8px;font-weight:500}
+.cards{display:flex;flex-direction:column;gap:8px}
+.card{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 12px;cursor:pointer;text-align:left;color:inherit;font:inherit;width:100%}
+.card:focus-visible,.card.on{outline:2px solid var(--accent,var(--deep));outline-offset:1px}
+.badge{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:600;font-size:.8rem;font-family:var(--font-display)}
+.badge.h{border-radius:6px}
+.card.out{opacity:.6}
+.name{font-weight:600;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline}
+.name small{font-weight:400;color:var(--muted)}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px 10px;margin-top:6px;font-size:.82rem}
+.facts div{min-width:0}
+.facts b{display:block;font-family:var(--font-display);font-size:1rem;font-variant-numeric:tabular-nums}
+.facts i{font-style:normal;color:var(--muted)}
+.tags{display:flex;flex-wrap:wrap;gap:4px 6px;margin-top:6px}
+.tags span{font-size:.74rem;padding:2px 8px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+.tags span.ok{border-color:transparent;background:color-mix(in srgb,var(--deep) 18%,transparent);color:var(--fg)}
+.tags span.ok::before{content:"✓ ";font-weight:700}
+.note{font-size:.8rem;color:var(--muted);margin-top:6px}
+.note a{color:var(--deep)}
+footer{color:var(--muted);font-size:.78rem;margin-top:22px;max-width:80ch}
+.lbl{font-family:var(--font-body);font-size:13px;fill:var(--fg);paint-order:stroke;stroke:var(--panel);stroke-width:4px;stroke-linejoin:round}
+.lbl.stop{font-size:11px;fill:var(--muted)}
+.lbl.bar{font-size:11.5px;font-style:italic;fill:var(--bar);opacity:.85}
+.lbl.station{font-family:var(--font-display);font-size:15px}
+.lbl.area{font-family:var(--font-display);font-size:13px;letter-spacing:.14em;fill:var(--muted);opacity:.55;stroke:none;text-transform:uppercase}
+.mk{cursor:pointer}
+.mk.dim{opacity:.25}
+@media (prefers-reduced-motion:no-preference){.mk,.card{transition:opacity .15s}}
+</style>
+
+<div class="wrap">
+  <h1>Logements du week-end Nemo 33</h1>
+  <p class="sub">Bruxelles, nuit du samedi 20 au dimanche 21 février 2027. Arrivée et départ en train à la gare du Midi, déplacements en tram. Prix relevés le 2026-12-04, chambres avec un lit chacun, Airbnb notés 4/5 ou plus.</p>
+  <div class="grid">
+    <div class="map">
+      <svg id="map" role="img" aria-label="Carte de Bruxelles-Midi à Nemo 33 avec les trams 4 et 82 et les logements"></svg>
+      <div class="legend">
+        <span><i class="sw" style="background:var(--t4)"></i>Tram 4</span>
+        <span><i class="sw" style="background:var(--t82)"></i>Tram 82</span>
+        <span><i class="sq" style="background:var(--hotel)"></i>Hôtel</span>
+        <span><i class="dot" style="background:var(--airbnb)"></i>Airbnb</span>
+        <span><i class="sq" style="background:var(--out)"></i>Écarté</span>
+        <span><i class="dot" style="background:var(--bar)"></i>Sortir</span>
+      </div>
+    </div>
+    <div class="list" id="list"></div>
+  </div>
+  <footer>Positions des Airbnb approximatives (Airbnb ne donne l'adresse qu'après réservation). Temps de trajet Google Maps en transports en commun, un vendredi après-midi : prévoir plus le samedi soir. Tracés des trams : © contributeurs OpenStreetMap (ODbL).</footer>
+</div>
+
+<script>
+const TRAMS = {"4":{"line":[[50.7953,4.3188],[50.79548,4.31855],[50.79576,4.31869],[50.79584,4.31924],[50.79588,4.31974],[50.79595,4.32082],[50.79597,4.3213],[50.79606,4.322],[50.79619,4.32275],[50.79628,4.32323],[50.79629,4.32366],[50.79622,4.3242],[50.79617,4.32473],[50.79616,4.32514],[50.79617,4.32558],[50.79622,4.32656],[50.79625,4.32725],[50.79632,4.32779],[50.79664,4.32883],[50.79687,4.3296],[50.79699,4.32996],[50.79712,4.3304],[50.79718,4.33084],[50.79726,4.33119],[50.7975,4.3316],[50.79827,4.33269],[50.79847,4.33291],[50.79869,4.3332],[50.79887,4.33354],[50.7993,4.33418],[50.79956,4.33459],[50.7997,4.33486],[50.8,4.33583],[50.80016,4.33629],[50.80033,4.33672],[50.80067,4.33751],[50.80091,4.3381],[50.80158,4.33973],[50.8017,4.34002],[50.80184,4.34034],[50.80201,4.34057],[50.80279,4.34108],[50.80315,4.3413],[50.80367,4.34163],[50.80429,4.34203],[50.80454,4.34219],[50.80523,4.34262],[50.80583,4.343],[50.80656,4.34347],[50.80702,4.34376],[50.80759,4.34412],[50.80937,4.34524],[50.81023,4.34578],[50.81087,4.34618],[50.81144,4.34655],[50.81198,4.34689],[50.81248,4.3472],[50.8129,4.34747],[50.81332,4.34774],[50.81383,4.34769],[50.81445,4.34745],[50.81515,4.34718],[50.81633,4.34673],[50.81762,4.34623],[50.81808,4.34605],[50.81858,4.34586],[50.81925,4.3456],[50.81971,4.34542],[50.82003,4.34529],[50.8203,4.34512],[50.82065,4.34478],[50.82092,4.34437],[50.82106,4.34408],[50.8213,4.34335],[50.82139,4.34279],[50.82176,4.34293],[50.82195,4.34315],[50.82233,4.34356],[50.82256,4.34377],[50.82287,4.344],[50.82313,4.34417],[50.82358,4.34444],[50.82398,4.34465],[50.82438,4.34482],[50.82492,4.34502],[50.82533,4.34518],[50.8256,4.34543],[50.82611,4.34594],[50.82651,4.34636],[50.82699,4.34689],[50.82733,4.34727],[50.82769,4.34772],[50.8279,4.34795],[50.82819,4.34813],[50.8286,4.34816],[50.82897,4.34797],[50.82921,4.3477],[50.82963,4.34673],[50.82995,4.34587],[50.83006,4.34557],[50.8302,4.34524],[50.83044,4.34481],[50.83068,4.34438],[50.83085,4.3441],[50.83122,4.34371],[50.8315,4.3435],[50.83187,4.34329],[50.83216,4.34317],[50.83288,4.34288],[50.83321,4.34275],[50.83367,4.34257],[50.83396,4.34238],[50.8343,4.34199],[50.83446,4.34172],[50.83471,4.3412],[50.83517,4.34031],[50.83554,4.33959],[50.83581,4.33907],[50.83617,4.33838],[50.83669,4.33736],[50.83687,4.33703],[50.83717,4.33666],[50.83751,4.33653],[50.83796,4.33651],[50.83834,4.33659],[50.83867,4.33676],[50.83888,4.33696],[50.839,4.33725],[50.83903,4.33899],[50.83904,4.33979],[50.83945,4.34044],[50.83967,4.34071],[50.84006,4.34106],[50.84041,4.34142],[50.84063,4.34169],[50.84328,4.34445],[50.84392,4.34514],[50.84445,4.34569],[50.84492,4.34619],[50.84562,4.34691],[50.84695,4.34829],[50.84745,4.3488],[50.84803,4.34942],[50.84877,4.35015],[50.85123,4.35286],[50.85169,4.35337],[50.85199,4.35373],[50.85272,4.35461],[50.85345,4.35551],[50.85439,4.35667],[50.85492,4.35732],[50.85543,4.35803],[50.85589,4.35845],[50.85619,4.35873],[50.85706,4.35917]],"stops":[[50.7953,4.3188,"Stalle (P)"],[50.79595,4.32082,"Carrefour Stalle"],[50.79622,4.3242,"\u00c9gide Van Ophem"],[50.79687,4.3296,"Wagon"],[50.80067,4.33751,"Globe"],[50.80367,4.34163,"H\u00e9ros"],[50.80759,4.34412,"Boetendael"],[50.81087,4.34618,"Messidor"],[50.81445,4.34745,"Vanderkindere"],[50.81808,4.34605,"Berkendael"],[50.82233,4.34356,"Albert"],[50.82611,4.34594,"Horta"],[50.82995,4.34587,"Parvis de Saint-Gilles"],[50.83288,4.34288,"Porte de Hal"],[50.83669,4.33736,"Gare du Midi"],[50.84041,4.34142,"Lemonnier"],[50.84445,4.34569,"Anneessens"],[50.84803,4.34942,"Bourse"],[50.85169,4.35337,"De Brouck\u00e8re"],[50.85589,4.35845,"Rogier"]]},"82":{"line":[[50.78586,4.31804],[50.78664,4.31753],[50.78699,4.31731],[50.78734,4.3174],[50.78775,4.31755],[50.7892,4.31797],[50.78961,4.31809],[50.79002,4.31821],[50.79067,4.31782],[50.79114,4.31824],[50.79133,4.3185],[50.79172,4.3189],[50.79295,4.32011],[50.79316,4.32031],[50.79345,4.32059],[50.79374,4.32086],[50.79397,4.32105],[50.79424,4.32122],[50.79456,4.32134],[50.79558,4.32141],[50.79594,4.32137],[50.79629,4.32126],[50.79679,4.32106],[50.79707,4.32089],[50.79733,4.32056],[50.79754,4.32024],[50.79781,4.31994],[50.79805,4.31974],[50.79857,4.3195],[50.79901,4.31941],[50.79942,4.31926],[50.79978,4.319],[50.80002,4.31871],[50.80019,4.31841],[50.80039,4.318],[50.80057,4.31773],[50.80091,4.31751],[50.80138,4.31724],[50.80163,4.31709],[50.80212,4.31642],[50.80228,4.31618],[50.8026,4.31571],[50.8031,4.31499],[50.8033,4.31478],[50.80362,4.31448],[50.80386,4.31426],[50.8046,4.31351],[50.80489,4.3133],[50.80547,4.31343],[50.80575,4.31355],[50.80604,4.31368],[50.80632,4.314],[50.80681,4.31471],[50.80704,4.31503],[50.80775,4.31606],[50.808,4.31639],[50.80822,4.31664],[50.8089,4.31701],[50.80927,4.31735],[50.80951,4.31753],[50.80985,4.31763],[50.81052,4.31793],[50.8108,4.3181],[50.81114,4.31836],[50.81156,4.31874],[50.81178,4.31897],[50.81215,4.32],[50.81253,4.3211],[50.81274,4.32169],[50.81286,4.3221],[50.81292,4.32253],[50.81288,4.32303],[50.81284,4.32346],[50.81286,4.32389],[50.813,4.32426],[50.81326,4.32455],[50.81342,4.32481],[50.81377,4.32491],[50.81529,4.32511],[50.81738,4.32537],[50.81775,4.32541],[50.81877,4.32554],[50.81999,4.32569],[50.82041,4.32575],[50.82191,4.32593],[50.82253,4.32601],[50.82341,4.3261],[50.82395,4.32618],[50.82441,4.32625],[50.82481,4.3263],[50.8252,4.32637],[50.82561,4.3265],[50.82592,4.32662],[50.82623,4.32677],[50.82653,4.32694],[50.82682,4.32714],[50.82714,4.32737],[50.82752,4.3277],[50.82778,4.32795],[50.82812,4.32831],[50.82835,4.32859],[50.8286,4.32891],[50.82883,4.32919],[50.82905,4.32946],[50.82927,4.32974],[50.82961,4.33018],[50.83002,4.3307],[50.83119,4.33219],[50.83166,4.3328],[50.8319,4.33313],[50.8321,4.33339],[50.83261,4.33404],[50.8328,4.33428],[50.83338,4.33502],[50.83404,4.33586],[50.83428,4.33617],[50.83465,4.33665],[50.83519,4.33733],[50.83555,4.33779],[50.8358,4.3381],[50.83602,4.3383],[50.83635,4.33823],[50.83681,4.33743],[50.83698,4.33719],[50.83729,4.33757],[50.83769,4.3385],[50.83796,4.33874],[50.83821,4.33904],[50.8387,4.33962],[50.83891,4.33987],[50.8391,4.34008],[50.83945,4.34044],[50.83968,4.34068],[50.84014,4.3407],[50.8408,4.34046],[50.84111,4.34035],[50.84143,4.34026],[50.84304,4.3397],[50.84409,4.33933],[50.8445,4.33918],[50.84481,4.33906],[50.84537,4.33886],[50.84621,4.33856],[50.84656,4.33843],[50.84735,4.33813],[50.84769,4.33794],[50.84799,4.33776],[50.84834,4.33763],[50.84871,4.33757],[50.84908,4.33763],[50.84948,4.33758],[50.84975,4.33648],[50.84982,4.33611],[50.84995,4.33565],[50.85006,4.33528],[50.84997,4.33435],[50.8499,4.33388],[50.84984,4.33334],[50.84962,4.33065],[50.84957,4.33008],[50.84952,4.32961],[50.84947,4.32917],[50.84942,4.32865],[50.84916,4.32557],[50.84909,4.32473],[50.84891,4.32262],[50.8489,4.32216],[50.84888,4.32175],[50.84882,4.32097],[50.84884,4.32056],[50.84968,4.31887],[50.84982,4.31861],[50.84996,4.31833],[50.85018,4.3179],[50.85045,4.31737],[50.85063,4.31706],[50.85088,4.31685],[50.85134,4.31689],[50.85166,4.31697],[50.85207,4.3169],[50.85364,4.31635],[50.85421,4.31615],[50.85474,4.31596],[50.85511,4.31592],[50.85538,4.3162],[50.85583,4.31664],[50.85643,4.31723],[50.85692,4.31772],[50.85721,4.318],[50.85752,4.31831],[50.85788,4.31825]],"stops":[[50.78586,4.31804,"Drogenbos"],[50.78775,4.31755,"Grand'Route"],[50.79002,4.31821,"Rodts"],[50.79353,4.32066,"Keyenbempt"],[50.79679,4.32106,"Carrefour Stalle"],[50.79912,4.31939,"Merlo"],[50.80261,4.3157,"Bempt"],[50.80681,4.31471,"Max Waller"],[50.81156,4.31874,"Saint-Denis"],[50.81289,4.3229,"Monaco"],[50.814,4.32493,"Zaman-Forest National"],[50.81738,4.32537,"Ch\u00e2taignes"],[50.82077,4.32579,"Union"],[50.82488,4.32631,"Wiels"],[50.82727,4.32748,"Orban"],[50.83002,4.3307,"Imprimerie"],[50.83166,4.3328,"Avenue du Roi"],[50.83428,4.33617,"Su\u00e8de"],[50.83681,4.33743,"Gare du Midi"],[50.84031,4.34063,"Lemonnier"],[50.84537,4.33886,"Porte d'Anderlecht"],[50.84799,4.33776,"Arts et M\u00e9tiers"],[50.84997,4.33435,"Triangle"],[50.84952,4.32961,"Duchesse de Brabant"],[50.84916,4.32557,"Quatre Vents"],[50.84882,4.32097,"Gare de l'Ouest"],[50.852,4.31693,"Joseph Baeck"],[50.85583,4.31664,"Mennekens"]]}};
+const PLACES = [
+  {id:"S1",kind:"bar",name:"Parvis St-Gilles",lat:50.83060,lon:4.34600,lx:0,ly:34,anchor:"middle",group:"Sortir",
+   sub:"cafés, bars à bière, restos de quartier",when:"tard",midi:"10 min",nemo:"~20 min",
+   note:"Le plus pratique : tram 4 direct depuis la fosse, à côté des logements de Saint-Gilles."},
+  {id:"S2",kind:"bar",name:"Saint-Géry / Dansaert",lat:50.84790,lon:4.34780,lx:-24,ly:4,anchor:"end",group:"Sortir",
+   sub:"la zone de bars la plus dense du centre",when:"3h et plus",midi:"~10 min",nemo:"~30 min",
+   note:"Tram 4 direct jusqu'à Bourse. Le meilleur choix après la séance de 22h le samedi."},
+  {id:"S3",kind:"bar",name:"Châtelain",lat:50.82300,lon:4.35850,lx:24,ly:4,group:"Sortir",
+   sub:"restos et bars plus soignés, plus calme",when:"plus tôt",midi:"~20 min",nemo:"~30 min",
+   note:"Pour un dîner posé, à ~10 min à pied des hôtels du quartier Louise."},
+  {id:"S4",kind:"bar",name:"Flagey",lat:50.82750,lon:4.37220,lx:24,ly:4,group:"Sortir",
+   sub:"cosmopolite, festif, étangs d'Ixelles",when:"tard",midi:"~20 min",nemo:"~35 min",
+   note:"Sympa mais hors du trajet des trams 4 et 82."},
+  {id:"nemo",kind:"nemo",name:"Nemo 33",lat:50.79611,lon:4.31710,lx:-20,ly:-10,anchor:"end"},
+  {id:"midi",kind:"station",name:"Bruxelles-Midi",lat:50.83644,lon:4.33701,lx:16,ly:-15},
+  {id:"H3",kind:"hotel",name:"DC Hotel",lat:50.81047,lon:4.30274,lx:-12,ly:5,anchor:"end",group:"Seul",
+   sub:"Drogenbos",price:"79 € seul",priceNote:"chambre seul, 87 € annulable",midi:"20 min",nemo:"31 min",
+   tags:[["10+ chambres dispo",1],["Petit-déj en plus : 15 €",0],["Annulation gratuite à 87 €, avant le 2027-02-17",1],["Bagagerie non indiquée",0]],
+   note:"Note 6,8, reco Nemo. Bus 78 depuis Midi, tram 82 vers Nemo.",url:"https://www.booking.com/hotel/be/dc-hotel-brussels-south.fr.html"},
+  {id:"H4",kind:"hotel",name:"ibis Budget",lat:50.79333,lon:4.29997,lx:-12,ly:-6,anchor:"end",group:"Seul",
+   sub:"Ruisbroek",price:"67 € seul",priceNote:"chambre seul, 74 € annulable (pas de 2 lits simples)",midi:"19 min",nemo:"23 min",
+   tags:[["7 chambres dispo (1 pers. chacune)",1],["Petit-déj en plus : 10 €",0],["Annulation gratuite à 74 €, avant le 2027-02-20",1],["Bagagerie non indiquée",0]],
+   note:"Note 7,1, reco Nemo. Pour ceux qui veulent une chambre seuls près de la fosse.",url:"https://www.booking.com/hotel/be/ibis-budget-brussels-south-ruisbroek.fr.html"},
+  {id:"H1",kind:"hotel",name:"Hilton Garden Inn",lat:50.832305,lon:4.350227,lx:14,ly:5,group:"Hôtels",
+   sub:"Saint-Gilles, rue Berckmans",price:"52 €",priceNote:"à 2 lits simples (104 € la chambre, 119 € annulable), seul au même prix",midi:"~10 min",nemo:"29 min",
+   tags:[["18 chambres 2 lits simples dispo",1],["Petit-déj en plus : 24 € (ou 141 € la chambre avec)",0],["Annulation gratuite à 119 €, avant le 2027-02-16",1],["Bagagerie",1]],
+   note:"Note 8,4. Tram 4 vers Nemo.",url:"https://www.booking.com/hotel/be/cascade.fr.html"},
+  {id:"H2",kind:"hotel",name:"Catalonia",lat:50.82090,lon:4.35315,lx:12,ly:5,group:"Hôtels",
+   sub:"Saint-Gilles",price:"63 €",priceNote:"à 2 lits simples (126 € la chambre), seul au même prix",midi:"19 min",nemo:"27 min",
+   tags:[["10+ chambres 2 lits simples dispo, et 4 triples à 3 lits simples (158 €, 53 €/pers.)",1],["Petit-déj en plus : 22 € (ou 170 € la chambre avec)",0],["Annulation gratuite, avant le 2027-02-19",1],["Bagagerie",1]],
+   note:"Note 7,9, reco des apnéistes. Le plus confortable.",url:"https://www.booking.com/hotel/be/cataloniaforum.fr.html"},
+  {id:"A1",kind:"airbnb",name:"Maison Saint-Gilles",lat:50.82879,lon:4.34115,lx:-15,ly:5,anchor:"end",group:"Airbnb",
+   sub:"10 pers., 4 ch., 6 lits",price:"48 €",price2:"48 € / 80 €",priceNote:"2 par lit double (10 pers.) / 1 par lit (6 pers.). Total 480 €",midi:"9 min",nemo:"24 min",
+   tags:[["Départ le dimanche avant 11h",0]],
+   note:"Note 4,76. 4 salles de bain, annulation gratuite jusqu'au 2027-02-15.",url:"https://www.airbnb.fr/rooms/1370047417832991577"},
+  {id:"A2",kind:"airbnb",name:"Ortensia",lat:50.83430,lon:4.35500,lx:12,ly:5,group:"Airbnb",
+   sub:"8 pers., 3 ch. + canapé-lit",price:"40 €",price2:"40 € / 64 €",priceNote:"2 par lit double (8 pers.) / 1 par lit (5 pers.). Total 322 €",midi:"10-15 min",nemo:"25 min",
+   tags:[["Départ le dimanche avant 12h",0]],
+   note:"Note 4,59 sur 229 avis. Quartier avenue Louise.",url:"https://www.airbnb.fr/rooms/825945647733442305"},
+  {id:"A4",kind:"airbnb",name:"Duplex Midi",lat:50.83640,lon:4.33070,lx:-14,ly:5,anchor:"end",group:"Airbnb",
+   sub:"8 pers., 3 ch., 6 lits",price:"58 €",price2:"58 € / 77 €",priceNote:"2 par lit double (8 pers.) / 1 par lit (6 pers.). Total 462 €",midi:"à pied",nemo:"25 min",
+   tags:[["Départ le dimanche avant 11h",0]],
+   note:"Note 4,39. À 10 pas de la gare, annulation gratuite avant le 2027-02-06.",url:"https://www.airbnb.fr/rooms/1207815566408831182"},
+  {id:"A6",kind:"airbnb",name:"Duplex Anderlecht",lat:50.82165,lon:4.29550,lx:14,ly:5,group:"Airbnb",
+   sub:"7 pers., 3 ch. + canapé-lit",price:"46 €",price2:"46 € / 81 €",priceNote:"2 par lit double (7 pers.) / 1 par lit (4 pers.). Total 324 €",midi:"21-26 min",nemo:"22 min",
+   tags:[["Départ le dimanche avant 12h",0]],
+   note:"Note 4,76 sur 131 avis. Hors des trams 4 et 82 : train depuis la gare d'Anderlecht (Het Rad) ou bus 75.",url:"https://www.airbnb.fr/rooms/904687269426485512"},
+  {id:"A3",kind:"airbnb",name:"Maison de maître",lat:50.78940,lon:4.29850,lx:-12,ly:16,anchor:"end",group:"Airbnb",
+   sub:"8 pers., 5 ch.",price:"50 €",price2:"50 € / 66 €",priceNote:"2 par lit double (8 pers.) / 1 par lit (6 pers.). Total 398 €",midi:"~20 min (train S2)",nemo:"~25 min",
+   tags:[["Départ le dimanche avant 11h",0]],
+   note:"Note 4,57. À Ruisbroek, à côté de l'ibis Budget.",url:"https://www.airbnb.fr/rooms/1362904102334635053"},
+  {id:"X1",kind:"out",name:"Best Western",lat:50.77581,lon:4.30076,lx:12,ly:5,group:"Écartés",
+   sub:"Ruisbroek, au bord de l'E19",price:"33 €",priceNote:"à 2 lits simples",midi:"51 min",nemo:"48 min",
+   note:"Pas cher mais injoignable sans voiture.",url:"https://www.booking.com/hotel/be/best-western-brussels-south.fr.html"},
+];
+const STOPS = {"4":["Gare du Midi","Albert","Berkendael","Vanderkindere","Carrefour Stalle","Stalle (P)"],
+               "82":["Wiels","Zaman-Forest National","Max Waller","Drogenbos"]};
+const STOP_OFF = {"Parvis de Saint-Gilles":[-9,-5,"end"],"Albert":[8,4],"Berkendael":[8,4],"Vanderkindere":[8,4],"Carrefour Stalle":[6,-9],
+  "Stalle (P)":[8,12],"Bourse":[-9,4,"end"],"Wiels":[-8,4,"end"],"Zaman-Forest National":[-8,4,"end"],"Max Waller":[-8,4,"end"],"Drogenbos":[-8,14,"end"]};
+const AREAS = [["Saint-Gilles",50.8235,4.3370],["Forest",50.8030,4.3360],["Uccle",50.7925,4.3500],["Drogenbos",50.8020,4.2990],["Ruisbroek",50.7820,4.2830],["Ixelles",50.8375,4.3700],["Centre",50.8510,4.3560]];
+
+const LAT0=50.8555, LON0=4.2620, LAT1=50.7715, LON1=4.3880, K=9500, C=Math.cos(50.81*Math.PI/180);
+const W=Math.round((LON1-LON0)*C*K), H=Math.round((LAT0-LAT1)*K);
+const X=lon=>(lon-LON0)*C*K, Y=lat=>(LAT0-lat)*K;
+const svg=document.getElementById('map'); svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+const NS='http://www.w3.org/2000/svg';
+const el=(t,a,p=svg)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);p.appendChild(e);return e};
+const css=v=>`var(${v})`;
+el('rect',{x:0,y:0,width:W,height:H,rx:8,fill:css('--land')});
+AREAS.forEach(([n,la,lo])=>{const t=el('text',{x:X(lo),y:Y(la),class:'lbl area','text-anchor':'middle'});t.textContent=n});
+// tram lines
+const inBox=p=>p[0]<=LAT0+0.002&&p[0]>=LAT1-0.002;
+[["82","--t82"],["4","--t4"]].forEach(([r,c])=>{
+  const pts=TRAMS[r].line.filter(inBox);
+  el('polyline',{points:pts.map(p=>`${X(p[1]).toFixed(1)},${Y(p[0]).toFixed(1)}`).join(' '),fill:'none',stroke:css('--panel'),'stroke-width':9,'stroke-linejoin':'round','stroke-linecap':'round'});
+  el('polyline',{points:pts.map(p=>`${X(p[1]).toFixed(1)},${Y(p[0]).toFixed(1)}`).join(' '),fill:'none',stroke:css(c),'stroke-width':5,'stroke-linejoin':'round','stroke-linecap':'round'});
+});
+const seen=new Set();
+Object.entries(STOPS).forEach(([r,names])=>{
+  TRAMS[r].stops.filter(s=>names.includes(s[2])&&!seen.has(s[2])).forEach(s=>{
+    seen.add(s[2]);
+    el('circle',{cx:X(s[1]),cy:Y(s[0]),r:3.5,fill:css('--panel'),stroke:css(r==='4'?'--t4':'--t82'),'stroke-width':2});
+    if(s[2]==='Gare du Midi')return;
+    const o=STOP_OFF[s[2]]||[8,4];
+    const t=el('text',{x:X(s[1])+o[0],y:Y(s[0])+o[1],class:'lbl stop','text-anchor':o[2]||'start'});t.textContent=s[2];
+  });
+});
+// légende des lignes, en haut à gauche
+{const g=el('g',{});el('rect',{x:12,y:12,width:112,height:58,rx:8,fill:css('--panel'),opacity:.92,stroke:css('--line'),'stroke-width':1},g);
+ [["4","--t4","Tram 4"],["82","--t82","Tram 82"]].forEach(([r,c,n],i)=>{const y=33+i*22;
+  el('line',{x1:24,y1:y,x2:50,y2:y,stroke:css(c),'stroke-width':5,'stroke-linecap':'round'},g);
+  const t=el('text',{x:60,y:y+4.5,class:'lbl','font-weight':600},g);t.textContent=n;});}
+// scale bar 1 km
+const km=K/111.32, sx=W-24-km, sy=H-22;
+el('line',{x1:sx,y1:sy,x2:sx+km,y2:sy,stroke:css('--muted'),'stroke-width':2});
+[sx,sx+km].forEach(x=>el('line',{x1:x,y1:sy-5,x2:x,y2:sy+5,stroke:css('--muted'),'stroke-width':2}));
+const sk=el('text',{x:sx+km/2,y:sy-9,class:'lbl stop','text-anchor':'middle'});sk.textContent='1 km';
+// markers
+const colors={hotel:'--hotel',airbnb:'--airbnb',out:'--out',nemo:'--deep',station:'--station',bar:'--bar'};
+const marks={};
+PLACES.forEach(p=>{
+  const g=el('g',{class:'mk','data-id':p.id,tabindex:p.group?0:-1});
+  const x=X(p.lon),y=Y(p.lat),c=css(colors[p.kind]);
+  if(p.kind==='nemo'){el('circle',{cx:x,cy:y,r:15,fill:c,opacity:.18},g);el('circle',{cx:x,cy:y,r:9,fill:c,stroke:css('--panel'),'stroke-width':2.5},g);
+    const w=el('path',{d:`M${x-5} ${y+1} q2.5 -3 5 0 t5 0`,fill:'none',stroke:'#fff','stroke-width':1.6},g);}
+  else if(p.kind==='station'){el('circle',{cx:x,cy:y,r:22,fill:c,opacity:.16},g);el('rect',{x:x-13,y:y-13,width:26,height:26,rx:6,fill:c,stroke:css('--panel'),'stroke-width':2.5},g);
+    const t=el('text',{x:x,y:y+5.5,'text-anchor':'middle','font-size':15,'font-weight':700,fill:css('--panel'),'font-family':'Space Grotesk, sans-serif'},g);t.textContent='M';}
+  else if(p.kind==='bar'){el('circle',{cx:x,cy:y,r:20,fill:c,opacity:.06},g);el('circle',{cx:x,cy:y,r:20,fill:'none',stroke:c,'stroke-width':1,'stroke-dasharray':'3 3',opacity:.55},g);}
+  else if(p.kind==='airbnb'){el('circle',{cx:x,cy:y,r:11,fill:c,stroke:css('--panel'),'stroke-width':2.5},g);}
+  else{el('rect',{x:x-10.5,y:y-10.5,width:21,height:21,rx:5,fill:c,stroke:css('--panel'),'stroke-width':2.5},g);}
+  if(p.group&&p.kind!=='bar'){const t=el('text',{x:x,y:y+4,'text-anchor':'middle','font-size':10.5,'font-weight':700,fill:'#fff','font-family':'Space Grotesk, sans-serif'},g);t.textContent=p.id;}
+  const lb=el('text',{x:x+p.lx,y:y+p.ly,class:'lbl'+(p.kind==='bar'?' bar':p.kind==='station'?' station':''),'text-anchor':p.anchor||'start','font-weight':p.group?500:700},g);
+  lb.textContent=p.name+(p.price?` · ${p.price}`:'');
+  marks[p.id]=g;
+});
+// list
+const list=document.getElementById('list');
+const groups=["Hôtels","Seul","Airbnb","Écartés","Sortir"];
+const cards={};
+groups.forEach(gname=>{
+  const sec=document.createElement('section');sec.className='group';
+  sec.innerHTML=`<h2>${gname==='Sortir'?'Pour boire un verre ou dîner':gname==='Hôtels'?'Hôtels, prix par personne':gname==='Seul'?'Chambre seul, pour ceux qui veulent leur propre chambre':gname==='Airbnb'?'Airbnb, prix par personne pour 1 nuit':'Écarté'}</h2><div class="cards"></div>`;
+  const box=sec.querySelector('.cards');
+  PLACES.filter(p=>p.group===gname).forEach(p=>{
+    const b=document.createElement('button');b.type='button';b.className='card'+(p.kind==='out'?' out':'');b.id='card-'+p.id;
+    b.style.setProperty('--accent',css(colors[p.kind]));
+    b.innerHTML=`<span class="badge ${p.kind==='airbnb'||p.kind==='bar'?'':'h'}" style="background:${css(colors[p.kind])}">${p.id}</span>
+      <span style="min-width:0"><span class="name">${p.name}<small>${p.sub}</small></span>
+      <span class="facts"><div><b>${p.kind==='bar'?p.when:(p.price2||p.price)}</b><i>${p.kind==='bar'?'ferme':p.priceNote}</i></div><div><b>${p.midi}</b><i>depuis Midi</i></div><div><b>${p.nemo}</b><i>jusqu'à Nemo 33</i></div></span>${p.tags?`<span class="tags">${p.tags.map(([t,ok])=>`<span class="${ok?'ok':''}">${t}</span>`).join('')}</span>`:''}
+      <span class="note">${p.note}${p.url?` <a href="${p.url}" target="_blank" rel="noopener">Voir l'annonce</a>`:''}</span></span>`;
+    b.addEventListener('click',e=>{if(e.target.tagName!=='A')select(p.id)});
+    box.appendChild(b);cards[p.id]=b;
+  });
+  list.appendChild(sec);
+});
+let cur=null;
+function select(id){
+  cur = cur===id?null:id;
+  Object.entries(marks).forEach(([k,g])=>g.classList.toggle('dim',!!cur&&k!==cur&&k!=='nemo'&&k!=='midi'));
+  Object.entries(cards).forEach(([k,c])=>c.classList.toggle('on',k===cur));
+  if(cur&&cards[cur]&&window.matchMedia('(min-width:861px)').matches)cards[cur].scrollIntoView({block:'nearest',behavior:'smooth'});
+}
+Object.entries(marks).forEach(([k,g])=>{ if(!cards[k])return;
+  g.addEventListener('click',()=>select(k));
+  g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();select(k)}});
+});
+</script>
